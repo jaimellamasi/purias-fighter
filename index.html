@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>PURIAS FIGHTER</title>
+<meta name="description" content="Una noche de fiesta y tres purias con una misión. ¿Llegarás al final?">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120818">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PURIAS FIGHTER 🥊">
+<meta property="og:description" content="Una noche de fiesta y tres purias con una misión. ¿Llegarás al final?">
+<meta property="og:url" content="https://jaimellamasi.github.io/purias-fighter/">
+<meta property="og:image" content="https://jaimellamasi.github.io/purias-fighter/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; height: 100%; background: #120818; overflow: hidden;
+    touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    overscroll-behavior: none; font-family: monospace; color: #fff;
+  }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas#screen { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+  .pad { position: fixed; display: none; z-index: 5; touch-action: none; }
+  body.touch.fighting .pad { display: block; }
+  #dpad {
+    left: calc(env(safe-area-inset-left) + 14px); bottom: 14px; width: 150px; height: 150px;
+    border-radius: 50%; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.25);
+  }
+  #dpad::before { content: ''; position: absolute; inset: -60px -70px -14px -14px; }
+  #dpad .knob {
+    position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px;
+    border-radius: 50%; background: rgba(255,255,255,.28); border: 2px solid rgba(255,255,255,.5);
+  }
+  #dpad .arr { position: absolute; color: rgba(255,255,255,.45); font-size: 18px; font-weight: bold; }
+  #buttons { right: calc(env(safe-area-inset-right) + 10px); bottom: 10px; width: 210px; height: 160px; }
+  .btn {
+    position: absolute; width: 70px; height: 70px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font: bold 15px monospace; color: #fff; text-shadow: 0 2px 0 #000;
+    border: 3px solid rgba(0,0,0,.5); opacity: .8;
+  }
+  .btn.down { transform: scale(.9); opacity: 1; filter: brightness(1.3); }
+  #bP { left: 0; bottom: 6px; background: #d23c3c; }
+  #bK { left: 72px; bottom: 40px; background: #2e6fd8; }
+  #bS { left: 140px; bottom: 82px; background: #555; color: #aaa; }
+  #bS.ready { background: #f0b020; color: #fff; animation: pulse .5s infinite alternate; }
+  @keyframes pulse { to { box-shadow: 0 0 18px 6px #ffd040; } }
+  #mute {
+    position: fixed; top: calc(env(safe-area-inset-top) + 6px); left: calc(env(safe-area-inset-left) + 6px);
+    z-index: 6; background: rgba(0,0,0,.4); border: 2px solid rgba(255,255,255,.3); color: #fff;
+    font-size: 18px; width: 40px; height: 40px; border-radius: 8px; padding: 0;
+  }
+  #rotate {
+    position: fixed; inset: 0; z-index: 10; background: #120818; display: none;
+    flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    font: bold 20px monospace; text-align: center; padding: 20px;
+  }
+  #rotate .phone { font-size: 64px; animation: rot 1.6s ease-in-out infinite; }
+  @keyframes rot { 0%,30% { transform: rotate(0); } 60%,100% { transform: rotate(-90deg); } }
+  body.touch.portrait #rotate { display: flex; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="screen" width="320" height="180"></canvas></div>
+
+<div id="dpad" class="pad">
+  <span class="arr" style="left:66px;top:6px">▲</span>
+  <span class="arr" style="left:66px;bottom:6px">▼</span>
+  <span class="arr" style="left:8px;top:63px">◀</span>
+  <span class="arr" style="right:8px;top:63px">▶</span>
+  <div class="knob"></div>
+</div>
+<div id="buttons" class="pad">
+  <div class="btn" id="bP">PUÑO</div>
+  <div class="btn" id="bK">SALTO</div>
+  <div class="btn" id="bS">CARPA</div>
+</div>
+<button id="mute" aria-label="Sonido">🔊</button>
+<div id="rotate"><div class="phone">📱</div><div>GIRA EL MÓVIL<br>PARA PELEAR</div><small>¿NO GIRA? QUITA EL BLOQUEO DE ROTACIÓN</small></div>
+
+<script src="juego.js"></script>
+</body>
+</html>
